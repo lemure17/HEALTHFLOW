@@ -10,7 +10,7 @@ DROP TABLE IF EXISTS medico;
 DROP TABLE IF EXISTS paciente;
 
 CREATE TABLE paciente (
-    id INT PRIMARY KEY AUTO_INCREMENT,
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
     cpf CHAR(11) NOT NULL UNIQUE,
     nome VARCHAR(150) NOT NULL,
     endereco VARCHAR(150) NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE paciente (
 
 
 CREATE TABLE medico (
-    id INT PRIMARY KEY AUTO_INCREMENT,
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
     crm VARCHAR(11) NOT NULL UNIQUE,
     nome VARCHAR(150) NOT NULL,
     especialidade VARCHAR(150) NOT NULL,
@@ -72,7 +72,7 @@ CREATE TABLE receituario (
 
 CREATE TABLE item_receituario (
     codigo INT PRIMARY KEY AUTO_INCREMENT,
-    dosagem INT NOT NULL,
+    dosagem DOUBLE NOT NULL,
     intervaloEntreDoses TIME NOT NULL,
     observacao VARCHAR(150) NULL,
 

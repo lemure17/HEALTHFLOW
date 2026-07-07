@@ -2,7 +2,7 @@ package com.lemure17.healthflow.model;
 
 public class Medico {
 
-    private Long id;
+    private Long codigo;
     private String crm;
     private String nome;
     private String especialidade;
@@ -11,9 +11,9 @@ public class Medico {
     public Medico() {
     }
 
-    public Medico(Long id, String crm, String nome,
+    public Medico(Long codigo, String crm, String nome,
                   String especialidade, String contato) {
-        this.id = id;
+        this.codigo = codigo;
         this.crm = crm;
         this.nome = nome;
         this.especialidade = especialidade;
@@ -21,12 +21,12 @@ public class Medico {
     }
 
    
-    public Long getId() {
-        return id;
+    public Long getCodigo() {
+        return codigo;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setCodigo(Long codigo) {
+        this.codigo = codigo;
     }
 
     public String getCrm() {
@@ -64,7 +64,7 @@ public class Medico {
     @Override
     public String toString() {
         return "Medico{" +
-                "id=" + id +
+                "codigo=" + codigo +
                 ", crm='" + crm + '\'' +
                 ", nome='" + nome + '\'' +
                 ", especialidade='" + especialidade + '\'' +

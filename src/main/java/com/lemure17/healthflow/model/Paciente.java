@@ -1,8 +1,8 @@
 package com.lemure17.healthflow.model;
 
-class Paciente {
+public class Paciente {
 
-    private long id;
+    private long codigo;
     private String cpf;
     private String nome;
     private String endereco;
@@ -11,8 +11,8 @@ class Paciente {
 
     public Paciente() {}
 
-    public Paciente(long id, String cpf, String nome, String endereco, String contato, String planoSaude) {
-        this.id = id;
+    public Paciente(long codigo, String cpf, String nome, String endereco, String contato, String planoSaude) {
+        this.codigo = codigo;
         this.cpf = cpf;
         this.nome = nome;
         this.endereco = endereco;
@@ -20,8 +20,8 @@ class Paciente {
         this.planoSaude = planoSaude;
     }
 
-    public long getId() { return id; }
-    public void setId(long id) { this.id = id; }
+    public long getCodigo() { return codigo; }
+    public void setCodigo(long codigo) { this.codigo = codigo; }
 
     public String getCpf() { return cpf; }
     public void setCpf(String cpf) { this.cpf = cpf; }
