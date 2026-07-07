@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.lemure17.healthflow.model.ItemReceituario;
 import com.lemure17.healthflow.service.ItemReceituarioService;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 @RequestMapping("/itens-receituario")
 public class ItemReceituarioController {
@@ -30,13 +32,19 @@ public class ItemReceituarioController {
     }
 
     @GetMapping("/novo")
-    public String novoForm(Model model) {
+    public String novoForm(Model model, HttpSession session) {
+        if (session.getAttribute("medicoLogado") == null) {
+            return "redirect:/login-medico";
+        }
         model.addAttribute("item", new ItemReceituario());
         return "itemreceituario/form";
     }
 
     @PostMapping
-    public String salvar(ItemReceituario item) {
+    public String salvar(ItemReceituario item, HttpSession session) {
+        if (session.getAttribute("medicoLogado") == null) {
+            return "redirect:/login-medico";
+        }
         if (item.getCodigo() == null) {
             itemReceituarioService.salvar(item);
         } else {
@@ -46,7 +54,10 @@ public class ItemReceituarioController {
     }
 
     @GetMapping("/{id}/editar")
-    public String editarForm(@PathVariable Integer id, Model model) {
+    public String editarForm(@PathVariable Integer id, Model model, HttpSession session) {
+        if (session.getAttribute("medicoLogado") == null) {
+            return "redirect:/login-medico";
+        }
         itemReceituarioService.buscarPorId(id).ifPresent(i -> model.addAttribute("item", i));
         return "itemreceituario/form";
     }

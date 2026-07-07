@@ -33,6 +33,10 @@ public class ConsultaService {
         consultaRepository.update(consulta);
     }
 
+    public List<Consulta> listarPendentesPorMedico(Long medicoId) {
+        return consultaRepository.findPendentesByMedicoId(medicoId);
+    }
+
     public void deletar(Integer id) {
         consultaRepository.deleteById(id);
     }

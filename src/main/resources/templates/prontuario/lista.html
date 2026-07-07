@@ -6,13 +6,24 @@
 </head>
 <body>
     <h1>Prontuários Cadastrados</h1>
+    <div>
+        <a th:href="@{/}">Voltar para o início</a>
+        |
+        <a th:href="@{/login-medico}" th:if="${session.medicoLogado == null}">Login Médico</a>
+        <span th:if="${session.medicoLogado != null}">
+            Médico: <span th:text="${session.medicoLogado.nome}">Nome</span> (<span th:text="${session.medicoLogado.crm}">CRM</span>) -
+            <a th:href="@{/logout-medico}">Sair</a>
+        </span>
+    </div>
+    <br />
     <a th:href="@{/prontuarios/novo}">Novo Prontuário</a>
     <table border="1">
         <thead>
             <tr>
                 <th>Código</th>
                 <th>Descrição</th>
-                <th>Consulta</th>
+                <th>Observação</th>
+                <th>Consulta ID</th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -20,6 +31,7 @@
             <tr th:each="prontuario : ${prontuarios}">
                 <td th:text="${prontuario.codigo}">1</td>
                 <td th:text="${prontuario.descricao}">Descrição</td>
+                <td th:text="${prontuario.observacao}">Observação</td>
                 <td th:text="${prontuario.consultaId}">1</td>
                 <td>
                     <a th:href="@{/prontuarios/{id}/editar(id=${prontuario.codigo})}">Editar</a>

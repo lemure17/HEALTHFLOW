@@ -30,6 +30,12 @@ public class MedicoRepository {
         return resultado.stream().findFirst();
     }
 
+    public Optional<Medico> findByCrm(String crm) {
+        String sql = "SELECT * FROM medico WHERE crm = ?";
+        List<Medico> resultado = jdbc.query(sql, this::mapRow, crm);
+        return resultado.stream().findFirst();
+    }
+
     public void save(Medico m) {
         String sql = "INSERT INTO medico (crm, nome, especialidade, contato) VALUES (?, ?, ?, ?)";
         jdbc.update(sql, m.getCrm(), m.getNome(), m.getEspecialidade(), m.getContato());

@@ -25,6 +25,13 @@ public class ConsultaRepository {
         return jdbc.query(sql, this::mapRow);
     }
 
+    public List<Consulta> findPendentesByMedicoId(Long medicoId) {
+        String sql = "SELECT c.* FROM consulta c " +
+                     "LEFT JOIN prontuario p ON c.codigo = p.consulta_id " +
+                     "WHERE c.medico_id = ? AND p.codigo IS NULL";
+        return jdbc.query(sql, this::mapRow, medicoId);
+    }
+
     private Consulta mapRow(ResultSet rs, int rowNum) throws SQLException {
         Consulta c = new Consulta();
         c.setCodigo((long) rs.getInt("codigo"));

@@ -6,6 +6,16 @@
 </head>
 <body>
     <h1>Itens de Receituário</h1>
+    <div>
+        <a th:href="@{/}">Voltar para o início</a>
+        |
+        <a th:href="@{/login-medico}" th:if="${session.medicoLogado == null}">Login Médico</a>
+        <span th:if="${session.medicoLogado != null}">
+            Médico: <span th:text="${session.medicoLogado.nome}">Nome</span> (<span th:text="${session.medicoLogado.crm}">CRM</span>) -
+            <a th:href="@{/logout-medico}">Sair</a>
+        </span>
+    </div>
+    <br />
     <a th:href="@{/itens-receituario/novo}">Novo Item de Receituário</a>
     <table border="1">
         <thead>
@@ -13,7 +23,9 @@
                 <th>Código</th>
                 <th>Dosagem</th>
                 <th>Intervalo</th>
-                <th>Medicamento</th>
+                <th>Observação</th>
+                <th>Receituário ID</th>
+                <th>Medicamento ID</th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -22,6 +34,8 @@
                 <td th:text="${item.codigo}">1</td>
                 <td th:text="${item.dosagem}">10</td>
                 <td th:text="${item.intervaloEntreDoses}">08:00</td>
+                <td th:text="${item.observacao}">Observação</td>
+                <td th:text="${item.receituarioId}">1</td>
                 <td th:text="${item.medicamentoId}">1</td>
                 <td>
                     <a th:href="@{/itens-receituario/{id}/editar(id=${item.codigo})}">Editar</a>

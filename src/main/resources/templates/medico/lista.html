@@ -6,7 +6,16 @@
 </head>
 <body>
     <h1>Médicos Cadastrados</h1>
-
+    <div>
+        <a th:href="@{/}">Voltar para o início</a>
+        |
+        <a th:href="@{/login-medico}" th:if="${session.medicoLogado == null}">Login Médico</a>
+        <span th:if="${session.medicoLogado != null}">
+            Médico: <span th:text="${session.medicoLogado.nome}">Nome</span> (<span th:text="${session.medicoLogado.crm}">CRM</span>) -
+            <a th:href="@{/logout-medico}">Sair</a>
+        </span>
+    </div>
+    <br />
     <a th:href="@{/medicos/novo}">Novo Médico</a>
 
     <table border="1">

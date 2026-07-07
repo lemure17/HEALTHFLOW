@@ -6,6 +6,16 @@
 </head>
 <body>
     <h1>Medicamentos Cadastrados</h1>
+    <div>
+        <a th:href="@{/}">Voltar para o início</a>
+        |
+        <a th:href="@{/login-medico}" th:if="${session.medicoLogado == null}">Login Médico</a>
+        <span th:if="${session.medicoLogado != null}">
+            Médico: <span th:text="${session.medicoLogado.nome}">Nome</span> (<span th:text="${session.medicoLogado.crm}">CRM</span>) -
+            <a th:href="@{/logout-medico}">Sair</a>
+        </span>
+    </div>
+    <br />
     <a th:href="@{/medicamentos/novo}">Novo Medicamento</a>
     <table border="1">
         <thead>
@@ -13,7 +23,9 @@
                 <th>Código</th>
                 <th>Nome</th>
                 <th>Dosagem</th>
-                <th>Tipo</th>
+                <th>Tipo de Dosagem</th>
+                <th>Descrição</th>
+                <th>Observação</th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -23,6 +35,8 @@
                 <td th:text="${medicamento.nome}">Nome</td>
                 <td th:text="${medicamento.dosagem}">10</td>
                 <td th:text="${medicamento.tipoDosagem}">mg</td>
+                <td th:text="${medicamento.descricao}">Descrição</td>
+                <td th:text="${medicamento.observacao}">Observação</td>
                 <td>
                     <a th:href="@{/medicamentos/{id}/editar(id=${medicamento.codigo})}">Editar</a>
                     <a th:href="@{/medicamentos/{id}/excluir(id=${medicamento.codigo})}">Excluir</a>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Healthflow - Início</title>
+</head>
+<body>
+    <h1>Healthflow</h1>
+
+    <section>
+        <h2>Área do Atendente</h2>
+        <ul>
+            <li><a th:href="@{/pacientes}">Pacientes</a></li>
+            <li><a th:href="@{/medicos}">Médicos</a></li>
+            <li><a th:href="@{/medicamentos}">Medicamentos</a></li>
+            <li><a th:href="@{/consultas}">Consultas</a></li>
+            <li><a th:href="@{/prontuarios}">Prontuários</a></li>
+            <li><a th:href="@{/receituarios}">Receituários</a></li>
+            <li><a th:href="@{/itens-receituario}">Itens de Receituário</a></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Área do Médico</h2>
+        <ul>
+            <li><a th:href="@{/login-medico}">Entrar como Médico</a></li>
+        </ul>
+    </section>
+</body>
+</html>

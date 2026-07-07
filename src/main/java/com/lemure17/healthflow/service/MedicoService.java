@@ -25,6 +25,10 @@ public class MedicoService {
         return medicoRepository.findById(id);
     }
 
+    public Optional<Medico> buscarPorCrm(String crm) {
+        return medicoRepository.findByCrm(crm);
+    }
+
     public void salvar(Medico medico) {
         medicoRepository.save(medico);
     }

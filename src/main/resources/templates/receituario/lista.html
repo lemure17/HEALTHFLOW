@@ -6,13 +6,23 @@
 </head>
 <body>
     <h1>Receituários Cadastrados</h1>
+    <div>
+        <a th:href="@{/}">Voltar para o início</a>
+        |
+        <a th:href="@{/login-medico}" th:if="${session.medicoLogado == null}">Login Médico</a>
+        <span th:if="${session.medicoLogado != null}">
+            Médico: <span th:text="${session.medicoLogado.nome}">Nome</span> (<span th:text="${session.medicoLogado.crm}">CRM</span>) -
+            <a th:href="@{/logout-medico}">Sair</a>
+        </span>
+    </div>
+    <br />
     <a th:href="@{/receituarios/novo}">Novo Receituário</a>
     <table border="1">
         <thead>
             <tr>
                 <th>Código</th>
                 <th>Observação</th>
-                <th>Prontuário</th>
+                <th>Prontuário ID</th>
                 <th>Ações</th>
             </tr>
         </thead>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login Médico</title>
+</head>
+<body>
+    <h1>Login Médico</h1>
+    <div>
+        <a th:href="@{/}">Voltar para o início</a>
+        <span th:if="${session.medicoLogado != null}">
+            | Médico logado: <span th:text="${session.medicoLogado.nome}">Nome</span> (<span th:text="${session.medicoLogado.crm}">CRM</span>) -
+            <a th:href="@{/logout-medico}">Sair</a>
+        </span>
+    </div>
+    <form th:action="@{/login-medico}" method="post">
+        <label>CRM:</label>
+        <input type="text" name="crm" required />
+        <button type="submit">Entrar</button>
+    </form>
+    <p th:if="${erro}" th:text="${erro}"></p>
+</body>
+</html>
