@@ -38,22 +38,22 @@ public class ProntuarioRepository {
 
 
     public void save(Prontuario p) {
-        String sql = "INSERT INTO pronturario (descricao, observacao, consulta_id) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO prontuario (descricao, observacao, consulta_id) VALUES (?, ?, ?)";
         jdbc.update(sql, p.getDescricao(), p.getObservacao(), p.getConsultaId());
     }
 
     public void update(Prontuario p) {
-        String sql = "UPDATE pronturario SET descricao = ?, observacao = ?, consulta_id = ? WHERE codigo = ?";
+        String sql = "UPDATE prontuario SET descricao = ?, observacao = ?, consulta_id = ? WHERE codigo = ?";
         jdbc.update(sql, p.getDescricao(), p.getObservacao(), p.getConsultaId(), p.getCodigo());
     }
 
     public void deleteById(Integer id) {
-        String sql = "DELETE FROM pronturario WHERE codigo = ?";
+        String sql = "DELETE FROM prontuario WHERE codigo = ?";
         jdbc.update(sql, id);
     }
 
     public Optional<Prontuario> findById(Integer id) {
-        String sql = "SELECT * FROM pronturario WHERE codigo = ?";
+        String sql = "SELECT * FROM prontuario WHERE codigo = ?";
         List<Prontuario> resultado = jdbc.query(sql, this::mapRow, id);
         return resultado.stream().findFirst();
     }
