@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthflow</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <header>
+        <h1>Healthflow</h1>
+        <nav>
+            <a href="/medico">Médicos</a> |
+            <a href="/paciente">Pacientes</a> |
+            <a href="/medicamento">Medicamentos</a> |
+            <a href="/consulta">Consultas</a> |
+            <a href="/prontuario">Prontuários</a> |
+            <a href="/receituario">Receituários</a> |
+            <a href="/itemreceituario">Itens de Receituário</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Conteúdo específico das páginas -->
+        <div th:insert="~{::content}"></div>
+    </main>
+
+    <footer>
+        <small>&copy; 2026 Healthflow</small>
+    </footer>
+</body>
+</html>

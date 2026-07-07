@@ -37,7 +37,11 @@ public class ReceituarioController {
 
     @PostMapping
     public String salvar(Receituario receituario) {
-        receituarioService.salvar(receituario);
+        if (receituario.getCodigo() == null) {
+            receituarioService.salvar(receituario);
+        } else {
+            receituarioService.atualizar(receituario);
+        }
         return "redirect:/receituarios";
     }
 

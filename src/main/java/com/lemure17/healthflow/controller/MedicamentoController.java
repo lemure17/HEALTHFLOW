@@ -37,7 +37,11 @@ public class MedicamentoController {
 
     @PostMapping
     public String salvar(Medicamento medicamento) {
-        medicamentoService.salvar(medicamento);
+        if (medicamento.getCodigo() == null) {
+            medicamentoService.salvar(medicamento);
+        } else {
+            medicamentoService.atualizar(medicamento);
+        }
         return "redirect:/medicamentos";
     }
 

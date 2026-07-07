@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Formulário de Receituário</title>
+</head>
+<body>
+    <h1>Cadastro de Receituário</h1>
+    <form th:action="@{/receituarios}" th:object="${receituario}" method="post">
+        <input type="hidden" th:field="*{codigo}" />
+        <label>Observação:</label>
+        <input type="text" th:field="*{observacao}" /><br>
+        <label>Prontuário ID:</label>
+        <input type="number" th:field="*{prontuarioId}" required /><br>
+        <button type="submit">Salvar</button>
+    </form>
+</body>
+</html>

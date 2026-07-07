@@ -37,7 +37,11 @@ public class ItemReceituarioController {
 
     @PostMapping
     public String salvar(ItemReceituario item) {
-        itemReceituarioService.salvar(item);
+        if (item.getCodigo() == null) {
+            itemReceituarioService.salvar(item);
+        } else {
+            itemReceituarioService.atualizar(item);
+        }
         return "redirect:/itens-receituario";
     }
 

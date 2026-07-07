@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Lista de Consultas</title>
+</head>
+<body>
+    <h1>Consultas Agendadas</h1>
+    <a th:href="@{/consultas/novo}">Nova Consulta</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Data</th>
+                <th>Paciente</th>
+                <th>Médico</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="consulta : ${consultas}">
+                <td th:text="${consulta.codigo}">1</td>
+                <td th:text="${consulta.dataHora}">2026-07-07T10:00</td>
+                <td th:text="${consulta.pacienteId}">1</td>
+                <td th:text="${consulta.medicoId}">1</td>
+                <td>
+                    <a th:href="@{/consultas/{id}/editar(id=${consulta.codigo})}">Editar</a>
+                    <a th:href="@{/consultas/{id}/excluir(id=${consulta.codigo})}">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

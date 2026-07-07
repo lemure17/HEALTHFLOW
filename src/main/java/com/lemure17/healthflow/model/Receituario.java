@@ -2,24 +2,24 @@ package com.lemure17.healthflow.model;
 
 public class Receituario {
     
-    private long codigo;
+    private Long codigo;
     private String observacao;
     private Long prontuarioId;
 
     public Receituario() {
     }
 
-    public Receituario(long codigo, String observacao, Long prontuarioId) {
+    public Receituario(Long codigo, String observacao, Long prontuarioId) {
         this.codigo = codigo;
         this.observacao = observacao;
         this.prontuarioId = prontuarioId;
     }
 
-    public long getCodigo() {
+    public Long getCodigo() {
         return codigo;
     }
 
-    public void setCodigo(long codigo) {
+    public void setCodigo(Long codigo) {
         this.codigo = codigo;
     }
 

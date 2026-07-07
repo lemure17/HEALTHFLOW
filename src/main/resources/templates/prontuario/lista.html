@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Lista de Prontuários</title>
+</head>
+<body>
+    <h1>Prontuários Cadastrados</h1>
+    <a th:href="@{/prontuarios/novo}">Novo Prontuário</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Descrição</th>
+                <th>Consulta</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="prontuario : ${prontuarios}">
+                <td th:text="${prontuario.codigo}">1</td>
+                <td th:text="${prontuario.descricao}">Descrição</td>
+                <td th:text="${prontuario.consultaId}">1</td>
+                <td>
+                    <a th:href="@{/prontuarios/{id}/editar(id=${prontuario.codigo})}">Editar</a>
+                    <a th:href="@{/prontuarios/{id}/excluir(id=${prontuario.codigo})}">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

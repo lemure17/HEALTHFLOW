@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Formulário de Consulta</title>
+</head>
+<body>
+    <h1>Cadastro de Consulta</h1>
+    <form th:action="@{/consultas}" th:object="${consulta}" method="post">
+        <input type="hidden" th:field="*{codigo}" />
+        <label>Data/Hora:</label>
+        <input type="datetime-local" th:field="*{dataHora}" required /><br>
+        <label>Observação:</label>
+        <input type="text" th:field="*{observacao}" /><br>
+        <label>Paciente:</label>
+        <select th:field="*{pacienteId}">
+            <option th:each="paciente : ${pacientes}" th:value="${paciente.codigo}" th:text="${paciente.nome}"></option>
+        </select><br>
+        <label>Médico:</label>
+        <select th:field="*{medicoId}">
+            <option th:each="medico : ${medicos}" th:value="${medico.codigo}" th:text="${medico.nome}"></option>
+        </select><br>
+        <button type="submit">Salvar</button>
+    </form>
+</body>
+</html>

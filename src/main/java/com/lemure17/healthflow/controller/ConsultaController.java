@@ -47,7 +47,11 @@ public class ConsultaController {
 
     @PostMapping
     public String salvar(Consulta consulta) {
-        consultaService.salvar(consulta);
+        if (consulta.getCodigo() == null) {
+            consultaService.salvar(consulta);
+        } else {
+            consultaService.atualizar(consulta);
+        }
         return "redirect:/consultas";
     }
 

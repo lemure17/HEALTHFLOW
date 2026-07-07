@@ -37,7 +37,11 @@ public class PacienteController {
 
     @PostMapping
     public String salvar(Paciente paciente) {
-        pacienteService.salvar(paciente);
+        if (paciente.getCodigo() == null) {
+            pacienteService.salvar(paciente);
+        } else {
+            pacienteService.atualizar(paciente);
+        }
         return "redirect:/pacientes";
     }
 

@@ -37,7 +37,11 @@ public class ProntuarioController {
 
     @PostMapping
     public String salvar(Prontuario prontuario) {
-        prontuarioService.salvar(prontuario);
+        if (prontuario.getCodigo() == null) {
+            prontuarioService.salvar(prontuario);
+        } else {
+            prontuarioService.atualizar(prontuario);
+        }
         return "redirect:/prontuarios";
     }
 

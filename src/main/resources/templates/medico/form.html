@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Médico</title>
+</head>
+<body>
+    <h1>Cadastro de Médico</h1>
+
+    <form th:action="@{/medicos}" th:object="${medico}" method="post">
+
+        <input type="hidden" th:field="*{codigo}" />
+
+        <label>CRM:</label>
+        <input type="text" th:field="*{crm}" required /><br>
+
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required /><br>
+
+        <label>Especialidade:</label>
+        <input type="text" th:field="*{especialidade}" /><br>
+
+        <label>Contato:</label>
+        <input type="text" th:field="*{contato}" /><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+</body>
+</html>

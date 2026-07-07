@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Formulário de Medicamento</title>
+</head>
+<body>
+    <h1>Cadastro de Medicamento</h1>
+    <form th:action="@{/medicamentos}" th:object="${medicamento}" method="post">
+        <input type="hidden" th:field="*{codigo}" />
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required /><br>
+        <label>Dosagem:</label>
+        <input type="number" th:field="*{dosagem}" required /><br>
+        <label>Tipo de Dosagem:</label>
+        <input type="text" th:field="*{tipoDosagem}" /><br>
+        <label>Descrição:</label>
+        <input type="text" th:field="*{descricao}" /><br>
+        <button type="submit">Salvar</button>
+    </form>
+</body>
+</html>
