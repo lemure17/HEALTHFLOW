@@ -7,12 +7,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.context.request.WebRequest;
 
 import com.lemure17.healthflow.model.Medico;
 import com.lemure17.healthflow.service.ConsultaService;
 import com.lemure17.healthflow.service.MedicoService;
-
-import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping
@@ -33,10 +32,10 @@ public class MedicoLoginController {
     }
 
     @PostMapping("/login-medico")
-    public String login(String crm, Model model, HttpSession session) {
+    public String login(String crm, Model model, WebRequest request) {
         Optional<Medico> medico = medicoService.buscarPorCrm(crm);
         if (medico.isPresent()) {
-            session.setAttribute("medicoLogado", medico.get());
+            request.setAttribute("medicoLogado", medico.get(), WebRequest.SCOPE_SESSION);
             return "redirect:/consultas-pendentes";
         }
         model.addAttribute("erro", "CRM não encontrado");
@@ -44,14 +43,14 @@ public class MedicoLoginController {
     }
 
     @GetMapping("/logout-medico")
-    public String logout(HttpSession session) {
-        session.removeAttribute("medicoLogado");
+    public String logout(WebRequest request) {
+        request.removeAttribute("medicoLogado", WebRequest.SCOPE_SESSION);
         return "redirect:/";
     }
 
     @GetMapping("/consultas-pendentes")
-    public String consultasPendentes(HttpSession session, Model model) {
-        Medico medicoLogado = (Medico) session.getAttribute("medicoLogado");
+    public String consultasPendentes(WebRequest request, Model model) {
+        Medico medicoLogado = (Medico) request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION);
         if (medicoLogado == null) {
             return "redirect:/login-medico";
         }

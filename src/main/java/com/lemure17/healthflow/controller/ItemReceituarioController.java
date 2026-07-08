@@ -8,11 +8,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.context.request.WebRequest;
 
 import com.lemure17.healthflow.model.ItemReceituario;
 import com.lemure17.healthflow.service.ItemReceituarioService;
-
-import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/itens-receituario")
@@ -32,8 +31,8 @@ public class ItemReceituarioController {
     }
 
     @GetMapping("/novo")
-    public String novoForm(Model model, HttpSession session) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String novoForm(Model model, WebRequest request) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         model.addAttribute("item", new ItemReceituario());
@@ -41,8 +40,8 @@ public class ItemReceituarioController {
     }
 
     @PostMapping
-    public String salvar(ItemReceituario item, HttpSession session) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String salvar(ItemReceituario item, WebRequest request) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         if (item.getCodigo() == null) {
@@ -54,8 +53,8 @@ public class ItemReceituarioController {
     }
 
     @GetMapping("/{id}/editar")
-    public String editarForm(@PathVariable Integer id, Model model, HttpSession session) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String editarForm(@PathVariable Integer id, Model model, WebRequest request) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         itemReceituarioService.buscarPorId(id).ifPresent(i -> model.addAttribute("item", i));

@@ -7,10 +7,10 @@
 <body>
     <h1>Login Médico</h1>
     <div>
-        <a th:href="@{/}">Voltar para o início</a>
+        <button type="button" th:onclick="|window.location.href='@{/}'|">Voltar para o início</button>
         <span th:if="${session.medicoLogado != null}">
             | Médico logado: <span th:text="${session.medicoLogado.nome}">Nome</span> (<span th:text="${session.medicoLogado.crm}">CRM</span>) -
-            <a th:href="@{/logout-medico}">Sair</a>
+            <button type="button" th:onclick="|window.location.href='@{/logout-medico}'|">Sair</button>
         </span>
     </div>
     <form th:action="@{/login-medico}" method="post">

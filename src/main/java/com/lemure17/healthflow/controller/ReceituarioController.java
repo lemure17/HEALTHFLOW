@@ -8,11 +8,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.context.request.WebRequest;
 
 import com.lemure17.healthflow.model.Receituario;
 import com.lemure17.healthflow.service.ReceituarioService;
-
-import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/receituarios")
@@ -32,8 +31,8 @@ public class ReceituarioController {
     }
 
     @GetMapping("/novo")
-    public String novoForm(Model model, HttpSession session) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String novoForm(Model model, WebRequest request) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         model.addAttribute("receituario", new Receituario());
@@ -41,8 +40,8 @@ public class ReceituarioController {
     }
 
     @PostMapping
-    public String salvar(Receituario receituario, HttpSession session) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String salvar(Receituario receituario, WebRequest request) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         if (receituario.getCodigo() == null) {
@@ -54,8 +53,8 @@ public class ReceituarioController {
     }
 
     @GetMapping("/{id}/editar")
-    public String editarForm(@PathVariable Integer id, Model model, HttpSession session) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String editarForm(@PathVariable Integer id, Model model, WebRequest request) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         receituarioService.buscarPorId(id).ifPresent(r -> model.addAttribute("receituario", r));

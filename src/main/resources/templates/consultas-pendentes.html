@@ -7,9 +7,9 @@
 <body>
     <h1>Consultas Pendentes</h1>
     <div>
-        <a th:href="@{/}">Voltar para o início</a>
+        <button type="button" th:onclick="|window.location.href='@{/}'|">Voltar para o início</button>
         |
-        <a th:href="@{/logout-medico}">Sair</a>
+        <button type="button" th:onclick="|window.location.href='@{/logout-medico}'|">Sair</button>
     </div>
     <table border="1">
         <thead>
@@ -26,9 +26,9 @@
                 <td th:text="${consulta.dataHora}">2026-07-07T10:00</td>
                 <td th:text="${consulta.pacienteId}">1</td>
                 <td>
-                    <a th:href="@{/consultas/{id}/editar(id=${consulta.codigo})}">Editar</a>
+                    <button type="button" th:onclick="|window.location.href='@{/consultas/{id}/editar(id=${consulta.codigo})}'|">Editar</button>
                     |
-                    <a th:href="@{/prontuarios/novo(consultaId=${consulta.codigo})}">Criar Prontuário</a>
+                    <button type="button" th:onclick="|window.location.href='@{/prontuarios/novo(consultaId=${consulta.codigo})}'|">Criar Prontuário</button>
                 </td>
             </tr>
         </tbody>

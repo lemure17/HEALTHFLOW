@@ -9,11 +9,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.context.request.WebRequest;
 
 import com.lemure17.healthflow.model.Prontuario;
 import com.lemure17.healthflow.service.ProntuarioService;
-
-import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/prontuarios")
@@ -33,8 +32,8 @@ public class ProntuarioController {
     }
 
     @GetMapping("/novo")
-    public String novoForm(Model model, HttpSession session, @RequestParam(required = false) Long consultaId) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String novoForm(Model model, WebRequest request, @RequestParam(required = false) Long consultaId) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         Prontuario prontuario = new Prontuario();
@@ -44,8 +43,8 @@ public class ProntuarioController {
     }
 
     @PostMapping
-    public String salvar(Prontuario prontuario, HttpSession session) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String salvar(Prontuario prontuario, WebRequest request) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         if (prontuario.getCodigo() == null) {
@@ -57,8 +56,8 @@ public class ProntuarioController {
     }
 
     @GetMapping("/{id}/editar")
-    public String editarForm(@PathVariable Integer id, Model model, HttpSession session) {
-        if (session.getAttribute("medicoLogado") == null) {
+    public String editarForm(@PathVariable Integer id, Model model, WebRequest request) {
+        if (request.getAttribute("medicoLogado", WebRequest.SCOPE_SESSION) == null) {
             return "redirect:/login-medico";
         }
         prontuarioService.buscarPorId(id).ifPresent(p -> model.addAttribute("prontuario", p));
